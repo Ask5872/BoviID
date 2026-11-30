@@ -1,0 +1,168 @@
+{
+  "report_type": "local_query_benchmark",
+  "measured_at_utc": "2026-11-29T06:36:53.809369+00:00",
+  "environment": {
+    "os": "Windows",
+    "machine": "AMD64",
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "logical_cpus": 12
+  },
+  "code_sha256": "4e4db08daef734209a95d1e82f3ddbeba48659e7ead563238f84a80d22b45883",
+  "privacy": "Только агрегаты и время. Рабочие копии и строки набора остаются вне пакета, в локальном scratch-каталоге.",
+  "method": {
+    "storage": "SQLite WAL, локальный диск",
+    "measurement": "Вызов функций серверной выборки внутри одного процесса; первый вызов отдельно, затем 7 повторов",
+    "statement_count": "SELECT/WITH верхнего уровня через sqlite trace callback; SQL-подзапросы входят в один statement",
+    "scale": "Животные, события, замечания и карантин увеличены в 5 раз; ID новых строк сгенерированы, родительские FK сдвинуты. Исходное распределение дат и измерений повторено. История происхождения не масштабировалась.",
+    "scratch_reused": true,
+    "remeasurement": "Повторный замер окончательной реализации на существующих копиях; увеличение объёма заново не выполнялось."
+  },
+  "datasets": [
+    {
+      "label": "Исходный объём: локальная копия полного набора",
+      "animals": 2572,
+      "events": 80121,
+      "quality_issues": 9952,
+      "quarantine": 233,
+      "source_rows": 82632,
+      "queries": {
+        "animals_first_page": {
+          "first_call_ms": 82.44,
+          "warm_median_ms": 3.16,
+          "warm_p95_ms": 7.18,
+          "warm_min_ms": 2.39,
+          "warm_max_ms": 7.18,
+          "measured_warm_repetitions": 7,
+          "sql_statements_min": 2,
+          "sql_statements_max": 2,
+          "returned_items": 50,
+          "matched_records": 2572
+        },
+        "animals_middle_page": {
+          "first_call_ms": 638.11,
+          "warm_median_ms": 29.59,
+          "warm_p95_ms": 33.19,
+          "warm_min_ms": 28.93,
+          "warm_max_ms": 33.19,
+          "measured_warm_repetitions": 7,
+          "sql_statements_min": 2,
+          "sql_statements_max": 2,
+          "returned_items": 50,
+          "matched_records": 2572
+        },
+        "animals_needing_review": {
+          "first_call_ms": 74.56,
+          "warm_median_ms": 36.69,
+          "warm_p95_ms": 39.15,
+          "warm_min_ms": 34.99,
+          "warm_max_ms": 39.15,
+          "measured_warm_repetitions": 7,
+          "sql_statements_min": 2,
+          "sql_statements_max": 2,
+          "returned_items": 50,
+          "matched_records": 1651
+        },
+        "herd_overview": {
+          "first_call_ms": 132.97,
+          "warm_median_ms": 79.62,
+          "warm_p95_ms": 84.75,
+          "warm_min_ms": 74.49,
+          "warm_max_ms": 84.75,
+          "measured_warm_repetitions": 7,
+          "sql_statements_min": 11,
+          "sql_statements_max": 11,
+          "returned_items": 8,
+          "matched_records": null
+        }
+      },
+      "foreign_key_violations": 0,
+      "size_mib": 270.57,
+      "overview_checks": {
+        "distinct_groups": 13,
+        "unique_group_names": true,
+        "group_total_equals_active_animals": true
+      }
+    },
+    {
+      "label": "5× рабочие таблицы: синтетическое увеличение структуры",
+      "animals": 12860,
+      "events": 400605,
+      "quality_issues": 49760,
+      "quarantine": 1165,
+      "source_rows": 82632,
+      "queries": {
+        "animals_first_page": {
+          "first_call_ms": 280.98,
+          "warm_median_ms": 27.77,
+          "warm_p95_ms": 32.95,
+          "warm_min_ms": 23.53,
+          "warm_max_ms": 32.95,
+          "measured_warm_repetitions": 7,
+          "sql_statements_min": 2,
+          "sql_statements_max": 2,
+          "returned_items": 50,
+          "matched_records": 12860
+        },
+        "animals_middle_page": {
+          "first_call_ms": 5897.61,
+          "warm_median_ms": 640.88,
+          "warm_p95_ms": 3639.57,
+          "warm_min_ms": 560.25,
+          "warm_max_ms": 3639.57,
+          "measured_warm_repetitions": 7,
+          "sql_statements_min": 2,
+          "sql_statements_max": 2,
+          "returned_items": 50,
+          "matched_records": 12860
+        },
+        "animals_needing_review": {
+          "first_call_ms": 1765.92,
+          "warm_median_ms": 917.06,
+          "warm_p95_ms": 1103.3,
+          "warm_min_ms": 841.96,
+          "warm_max_ms": 1103.3,
+          "measured_warm_repetitions": 7,
+          "sql_statements_min": 2,
+          "sql_statements_max": 2,
+          "returned_items": 50,
+          "matched_records": 8255
+        },
+        "herd_overview": {
+          "first_call_ms": 2619.24,
+          "warm_median_ms": 2135.08,
+          "warm_p95_ms": 4270.19,
+          "warm_min_ms": 1156.6,
+          "warm_max_ms": 4270.19,
+          "measured_warm_repetitions": 7,
+          "sql_statements_min": 11,
+          "sql_statements_max": 11,
+          "returned_items": 8,
+          "matched_records": null
+        }
+      },
+      "foreign_key_violations": 0,
+      "size_mib": 454.98,
+      "overview_checks": {
+        "distinct_groups": 13,
+        "unique_group_names": true,
+        "group_total_equals_active_animals": true
+      }
+    }
+  ],
+  "checks": {
+    "bounded_statement_counts": true,
+    "fivefold_animals": true,
+    "fivefold_events": true,
+    "foreign_keys_ok": true,
+    "overview_unique_group_names": true,
+    "overview_group_totals_match_active": true
+  },
+  "limits": [
+    "Это не испытание нескольких одновременных пользователей и не гарантия пропускной способности.",
+    "HTTP, сеть, браузер, резервное копирование и импорт не входят во время запросов.",
+    "Первая выборка не является холодным запуском ОС: копирование и ANALYZE могли прогреть файловый кэш.",
+    "5× — повторение структуры одного набора, а не пять независимых хозяйств; худшие распределения могут отличаться.",
+    "Во время повторного замера на 5× наблюдался заметный разброс: обзор стада 1,16–4,27 с после первого вызова. Ресурсы машины и файловый кэш не изолировались; результат не подтверждает требуемую задержку для промышленной нагрузки."
+  ]
+}
