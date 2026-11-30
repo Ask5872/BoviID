@@ -41,8 +41,13 @@ def build():
     validation=ROOT/'docs'/'data-validation.json'
     if validation.is_file():
         shutil.copyfile(validation,out/'downloads'/'data-validation.json')
+    # Relative paths so the demo also works from a sub-path such as https://user.github.io/BoviID/
+    fixes={'demo-api.js':[("fetch('/static/demo-seed.json'","fetch('static/demo-seed.json'")],
+           'workflows.js':[('href=\\"/downloads/','href=\\"downloads/'),('href="/downloads/','href="downloads/')]}
     for name in ('app.js','styles.css','demo-api.js','workflows.js'):
-        shutil.copyfile(ROOT/'static'/name,out/'static'/name)
+        text=(ROOT/'static'/name).read_text(encoding='utf-8')
+        for a,b in fixes.get(name,[]):text=text.replace(a,b)
+        (out/'static'/name).write_text(text,encoding='utf-8',newline='')
     index=(ROOT/'static'/'index.html').read_text(encoding='utf-8')
     index=index.replace('/static/','static/')
     index=index.replace('<script src="static/app.js"','<script src="static/demo-api.js"></script>\n<script src="static/app.js"')
