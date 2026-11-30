@@ -1,0 +1,11 @@
+.git
+.openai
+data
+dist
+runtime
+__pycache__
+*.db
+*.sqlite*
+*.xlsx
+.env*
+tests

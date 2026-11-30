@@ -1,0 +1,41 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.pilot
+    environment:
+      PUBLIC_ORIGIN: https://${BOVIID_DOMAIN:?Set your domain in the environment}
+    volumes:
+      - boviid_data:/data
+    restart: unless-stopped
+    expose:
+      - "8765"
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,urllib.request; r=urllib.request.Request('http://127.0.0.1:8765/healthz',headers={'Host':os.environ['PUBLIC_ORIGIN'].split('://')[1]}); urllib.request.urlopen(r,timeout=5).read()"]
+      interval: 30s
+      timeout: 6s
+      retries: 3
+  proxy:
+    image: caddy:2
+    environment:
+      BOVIID_DOMAIN: ${BOVIID_DOMAIN:?Set your domain in the environment}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  boviid_data:
+  caddy_data:
+  caddy_config:
