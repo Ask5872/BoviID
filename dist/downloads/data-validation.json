@@ -1,0 +1,139 @@
+{
+  "report_type": "aggregate_local_data_validation",
+  "privacy": "Только агрегаты. Идентификаторы животных, клички, персональные сведения, исходные строки и пути не включены.",
+  "validated_at_utc": "2026-11-29T05:47:12.858926+00:00",
+  "snapshot_date": "2026-10-31",
+  "source_working_sheets": 9,
+  "source_rows_without_description": 82620,
+  "source_rows_including_description": 82632,
+  "animals": 2572,
+  "registry_animals": 2251,
+  "incomplete_passports": 321,
+  "events": 80121,
+  "quarantine_open": 233,
+  "bulls": 11,
+  "foreign_identifier_source_rows": 371,
+  "foreign_identifier_passports": 370,
+  "foreign_identifier_note": "Повторные исходные строки сохранены; подтверждённый дубль паспорта объединён, поэтому число паспортов может быть меньше числа строк.",
+  "parent_links": {
+    "mothers": 1791,
+    "fathers": 1791
+  },
+  "unresolved_parent_links": {},
+  "events_by_kind": {
+    "calving": 2239,
+    "exit": 1405,
+    "insemination": 6568,
+    "milk": 19039,
+    "movement": 20188,
+    "treatment": 1525,
+    "vaccination": 29157
+  },
+  "source_provenance": {
+    "initial_versions": 82632,
+    "bindings": 82632
+  },
+  "sheets": [
+    {
+      "sheet": "Описание",
+      "source_rows": 12,
+      "outcomes": {
+        "description": 12
+      },
+      "reconciled": true
+    },
+    {
+      "sheet": "Реестр",
+      "source_rows": 2255,
+      "outcomes": {
+        "animal": 2251,
+        "merged_duplicate": 4
+      },
+      "reconciled": true
+    },
+    {
+      "sheet": "Осеменения",
+      "source_rows": 6568,
+      "outcomes": {
+        "event": 6568
+      },
+      "reconciled": true
+    },
+    {
+      "sheet": "Отёлы",
+      "source_rows": 2239,
+      "outcomes": {
+        "event": 2239
+      },
+      "reconciled": true
+    },
+    {
+      "sheet": "Контрольные дойки",
+      "source_rows": 19039,
+      "outcomes": {
+        "event": 19039
+      },
+      "reconciled": true
+    },
+    {
+      "sheet": "Ветжурнал",
+      "source_rows": 1618,
+      "outcomes": {
+        "event": 1525,
+        "quarantine": 93
+      },
+      "reconciled": true
+    },
+    {
+      "sheet": "Ветмероприятия",
+      "source_rows": 29179,
+      "outcomes": {
+        "event": 29157,
+        "quarantine": 22
+      },
+      "reconciled": true
+    },
+    {
+      "sheet": "Перемещения",
+      "source_rows": 20249,
+      "outcomes": {
+        "event": 20188,
+        "quarantine": 61
+      },
+      "reconciled": true
+    },
+    {
+      "sheet": "Выбытие",
+      "source_rows": 1462,
+      "outcomes": {
+        "event": 1405,
+        "quarantine": 57
+      },
+      "reconciled": true
+    },
+    {
+      "sheet": "Быки",
+      "source_rows": 11,
+      "outcomes": {
+        "bull": 11
+      },
+      "reconciled": true
+    }
+  ],
+  "checks": {
+    "sqlite_integrity": "ok",
+    "foreign_key_violations": 0,
+    "all_source_rows_reconciled": true,
+    "events_plus_quarantine_equals_event_sources": true,
+    "provenance_versions_equal_source_rows": true,
+    "parent_self_or_birth_date_violations": 0,
+    "unchanged_reimport_actions": 0,
+    "unchanged_reimport_conflicts": 0,
+    "unchanged_reimport_can_apply": true
+  },
+  "measured_unchanged_preview_seconds": 11.709,
+  "limitations": [
+    "Проверка не является подтверждением фактических сведений хозяйства. Спорные записи оставлены для решения специалиста.",
+    "Локальная полная база не включена в публичный или демонстрационный пакет."
+  ]
+}
